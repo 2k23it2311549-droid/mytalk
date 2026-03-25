@@ -24,9 +24,7 @@ app.use(cookieParser());
 // CORS configuration for production and development
 app.use(
     cors({
-        origin: process.env.NODE_ENV === "production" 
-            ? process.env.CLIENT_URL 
-            : CLIENT_URL,
+        origin: process.env.CLIENT_URL || CLIENT_URL,
         credentials: true,
         methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
         allowedHeaders: ['Content-Type', 'Authorization'],
